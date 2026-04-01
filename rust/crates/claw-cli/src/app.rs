@@ -112,7 +112,7 @@ impl CliApp {
 
     pub fn run_repl(&mut self) -> io::Result<()> {
         let mut editor = LineEditor::new("› ", Vec::new());
-        println!("Rusty Claude CLI interactive mode");
+        println!("Claw Code interactive mode");
         println!("Type /help for commands. Shift+Enter or Ctrl+J inserts a newline.");
 
         loop {
@@ -385,13 +385,13 @@ mod tests {
     #[test]
     fn session_state_tracks_config_values() {
         let config = SessionConfig {
-            model: "claude".into(),
+            model: "sonnet".into(),
             permission_mode: PermissionMode::DangerFullAccess,
             config: Some(PathBuf::from("settings.toml")),
             output_format: OutputFormat::Text,
         };
 
-        assert_eq!(config.model, "claude");
+        assert_eq!(config.model, "sonnet");
         assert_eq!(config.permission_mode, PermissionMode::DangerFullAccess);
         assert_eq!(config.config, Some(PathBuf::from("settings.toml")));
     }

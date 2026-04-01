@@ -3,11 +3,7 @@ use std::path::PathBuf;
 use clap::{Parser, Subcommand, ValueEnum};
 
 #[derive(Debug, Clone, Parser, PartialEq, Eq)]
-#[command(
-    name = "rusty-claude-cli",
-    version,
-    about = "Rust Claude CLI prototype"
-)]
+#[command(name = "claw-cli", version, about = "Claw Code CLI")]
 pub struct Cli {
     #[arg(long, default_value = "claude-opus-4-6")]
     pub model: String,
@@ -62,9 +58,9 @@ mod tests {
     #[test]
     fn parses_requested_flags() {
         let cli = Cli::parse_from([
-            "rusty-claude-cli",
+            "claw-cli",
             "--model",
-            "claude-3-5-haiku",
+            "claude-haiku-4-5-20251213",
             "--permission-mode",
             "read-only",
             "--config",
@@ -76,7 +72,7 @@ mod tests {
             "world",
         ]);
 
-        assert_eq!(cli.model, "claude-3-5-haiku");
+        assert_eq!(cli.model, "claude-haiku-4-5-20251213");
         assert_eq!(cli.permission_mode, PermissionMode::ReadOnly);
         assert_eq!(
             cli.config.as_deref(),
@@ -93,16 +89,16 @@ mod tests {
 
     #[test]
     fn parses_login_and_logout_commands() {
-        let login = Cli::parse_from(["rusty-claude-cli", "login"]);
+        let login = Cli::parse_from(["claw-cli", "login"]);
         assert_eq!(login.command, Some(Command::Login));
 
-        let logout = Cli::parse_from(["rusty-claude-cli", "logout"]);
+        let logout = Cli::parse_from(["claw-cli", "logout"]);
         assert_eq!(logout.command, Some(Command::Logout));
     }
 
     #[test]
     fn defaults_to_danger_full_access_permission_mode() {
-        let cli = Cli::parse_from(["rusty-claude-cli"]);
+        let cli = Cli::parse_from(["claw-cli"]);
         assert_eq!(cli.permission_mode, PermissionMode::DangerFullAccess);
     }
 }
